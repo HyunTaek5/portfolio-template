@@ -11,7 +11,7 @@
 
 ## 기술스택
 
-- Node.js v18.17.0
+- Node.js v22 (>= 22.12)
 - Yarn v1.22.17
 - React v18.2.0
 - Typescript v4.5.2

@@ -50,7 +50,7 @@
     "html-webpack-plugin": "^5.6.0"
   },
   "volta": {
-    "node": "18.17.0",
+    "node": "22.23.4",
     "yarn": "1.22.17"
   }
 }
