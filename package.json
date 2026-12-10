@@ -11,21 +11,19 @@
     "eslint-plugin-import": "^2.25.3",
     "eslint-plugin-prettier": "^4.0.0",
     "husky": "^7.0.4",
-    "lerna": "^4.0.0",
     "lint-staged": "^12.1.2",
     "prettier": "^2.5.0",
     "typescript": "^4.5.2"
   },
   "scripts": {
-    "bootstrap": "lerna bootstrap --hoist",
-    "run:core": "lerna run run:core --stream",
-    "build:core": "lerna run build:core",
-    "publish:core": "lerna run publish:core",
-    "run:playground": "lerna run run:playground --stream",
-    "build:playground": "lerna run build:playground",
+    "bootstrap": "yarn install",
+    "run:core": "yarn workspace @justsloth/core run:core",
+    "build:core": "yarn workspace @justsloth/core build:core",
+    "run:playground": "yarn workspace @justsloth/playground run:playground",
+    "build:playground": "yarn workspace @justsloth/playground build:playground",
     "clean:playground": "cd packages/playground && gatsby clean",
-    "run:blog": "lerna run run:blog --stream",
-    "build:blog": "lerna run build:blog",
+    "run:blog": "yarn workspace @portfolio/blog run:blog",
+    "build:blog": "yarn workspace @portfolio/blog build:blog",
     "clean:blog": "cd packages/portfolio && gatsby clean",
     "post:blog": "cd packages/portfolio && yarn post:blog",
     "deploy:blog": "cd packages/portfolio && yarn deploy:blog",
@@ -43,7 +41,7 @@
     }
   },
   "volta": {
-    "node": "18.17.0",
+    "node": "22.23.4",
     "yarn": "1.22.17"
   },
   "lint-staged": {
@@ -53,5 +51,18 @@
     "*.{json,md,html,js,jsx,ts,tsx}": [
       "prettier --write"
     ]
+  },
+  "resolutions": {
+    "**/engine.io-client/ws": "^8.23.0",
+    "immutable": "^3.8.4",
+    "**/external-editor/tmp": "^0.2.6",
+    "**/gatsby/uuid": "^11.1.1",
+    "**/css-minimizer-webpack-plugin/serialize-javascript": "^7.0.5",
+    "lodash": "^4.18.1",
+    "**/gatsby/path-to-regexp": "0.1.13",
+    "**/gatsby/cookie": "^0.7.2",
+    "webpack": "^5.104.1",
+    "sharp": "^0.35.4",
+    "**/@swc/cli/minimatch": "^11.0.8"
   }
 }
