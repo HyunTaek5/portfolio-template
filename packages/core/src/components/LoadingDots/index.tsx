@@ -1,6 +1,6 @@
 import { css, keyframes, Theme } from '@emotion/react'
 import styled from '@emotion/styled'
-import { FC, PropsWithChildren } from 'react'
+import { CSSProperties, FC, PropsWithChildren } from 'react'
 
 import { LoadingDotsProps } from './type'
 import { useLoadingDots } from './useLoadingDots'
@@ -9,7 +9,7 @@ export const LoadingDots: FC<PropsWithChildren<Partial<LoadingDotsProps>>> = (pr
   const { size, children } = useLoadingDots(props)
 
   return (
-    <Container style={{ '--loading-dots-size': `${size}px` }}>
+    <Container style={{ '--loading-dots-size': `${size}px` } as CSSProperties}>
       {children && <ChildrenContainer>{children}</ChildrenContainer>}
       <LoadingDot />
       <LoadingDot />

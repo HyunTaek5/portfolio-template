@@ -15,13 +15,12 @@
 - Yarn v1.22.17
 - React v18.2.0
 - Typescript v4.5.2
-- lerna + yarn workspace
+- yarn workspace
 - Gatsby v5
 
 ## Installation
 
 ```shell
-$ npm install -g lerna
 $ yarn
 ```
 
@@ -48,7 +47,7 @@ $ yarn add {모듈명} {dev인 경우 --dev} --ignore-workspace-root-check
 **패키지 단위에만 쓰이는 모듈의 경우**
 
 ```shell
-$ lerna add {모듈명} --scope={패키지명}
+$ yarn workspace {패키지명} add {모듈명} {dev인 경우 --dev}
 ```
 
 ## 내용 수정 방법
@@ -91,7 +90,6 @@ $ npx kill-port 3000
     ```shell
     $ yarn clean:blog
     $ yarn clean:playground
-    $ lerna clean
     ```
 2. 최상위 node_modules 삭제
 3. @justsloth-core/tsconfig.tsbuildinfo 삭제
