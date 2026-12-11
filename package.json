@@ -63,6 +63,8 @@
     "**/gatsby/cookie": "^0.7.2",
     "webpack": "^5.104.1",
     "sharp": "^0.35.4",
-    "**/@swc/cli/minimatch": "^11.0.8"
+    "**/@swc/cli/minimatch": "^11.0.8",
+    "@graphql-tools/utils": "^12.0.1",
+    "webpack-dev-middleware": "^7.4.6"
   }
 }
