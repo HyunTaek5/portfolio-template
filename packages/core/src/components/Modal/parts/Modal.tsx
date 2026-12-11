@@ -1,4 +1,4 @@
-import { FC, KeyboardEventHandler, PropsWithChildren, useEffect, useRef } from 'react'
+import { FC, KeyboardEventHandler, PropsWithChildren, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { BackDrop, Container, ModalContainer, Wrap, Wrapper } from './Modal.style'
@@ -46,6 +46,13 @@ import { ModalAnimationState, ModalProps } from '../type'
  * ```
  */
 export const Modal: FC<PropsWithChildren<Partial<ModalProps>>> = ({ children, ...props }) => {
+  // document is unavailable during SSR, so only create the portal after mount
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
+  if (!mounted) return null
+
   return createPortal(
     <ModalProvider>
       <Contents {...props}>{children}</Contents>

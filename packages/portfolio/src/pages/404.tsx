@@ -1,12 +1,19 @@
 import styled from '@emotion/styled'
 import { Spacer, Text } from '@justsloth/core'
-import { Controls, Player } from '@lottiefiles/react-lottie-player'
 import { useLocation } from '@reach/router'
 import { Link } from 'gatsby'
-import { FC, useEffect } from 'react'
+import { FC, useEffect, useState } from 'react'
+
+// lottie-web touches `document` at import time, so load it only in the browser
+type LottieModule = typeof import('@lottiefiles/react-lottie-player')
 
 const NotFoundPage: FC = () => {
   const location = useLocation()
+  const [lottie, setLottie] = useState<LottieModule | null>(null)
+
+  useEffect(() => {
+    import('@lottiefiles/react-lottie-player').then(setLottie)
+  }, [])
 
   useEffect(() => {
     const normalizeUrlArr = location.pathname
@@ -30,14 +37,16 @@ const NotFoundPage: FC = () => {
 
   return (
     <Center>
-      <Player
-        autoplay
-        loop
-        src='https://assets9.lottiefiles.com/packages/lf20_zyu0ctqb.json'
-        style={{ maxWidth: 450, borderRadius: 90 }}
-      >
-        <Controls visible={false} buttons={['play', 'repeat', 'frame', 'debug']} />
-      </Player>
+      {lottie && (
+        <lottie.Player
+          autoplay
+          loop
+          src='https://assets9.lottiefiles.com/packages/lf20_zyu0ctqb.json'
+          style={{ maxWidth: 450, borderRadius: 90 }}
+        >
+          <lottie.Controls visible={false} buttons={['play', 'repeat', 'frame', 'debug']} />
+        </lottie.Player>
+      )}
       <Spacer y={0.5} />
       <Text size={16}>페이지를 찾지 못했어요 :(</Text>
       <Spacer y={0.5} />
