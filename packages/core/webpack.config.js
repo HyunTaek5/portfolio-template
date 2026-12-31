@@ -1,5 +1,4 @@
 const path = require('path')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
 
 module.exports = {
   // Production 빌드 시, 리액트 코드 트랜스파일링 할 시작점 설정.
