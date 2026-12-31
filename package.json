@@ -53,7 +53,7 @@
     ]
   },
   "resolutions": {
-    "**/engine.io-client/ws": "^8.23.0",
+    "ws": "^8.23.4",
     "immutable": "^3.8.4",
     "**/external-editor/tmp": "^0.2.6",
     "**/gatsby/uuid": "^11.1.1",
