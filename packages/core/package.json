@@ -46,8 +46,7 @@
     "postswc:build:core": "rm -rf tsconfig.tsbuildinfo && tsc --emitDeclarationOnly --declaration --outDir lib-type  && cp -R lib-type/ lib/ && rm -rf lib-type"
   },
   "dependencies": {
-    "@testing-library/react-hooks": "^7.0.2",
-    "html-webpack-plugin": "^5.6.0"
+    "@testing-library/react-hooks": "^7.0.2"
   },
   "volta": {
     "node": "22.23.4",
